@@ -122,7 +122,6 @@ function render(rows) {
   setStatus(`${rows.length} items`);
 }
 
-/* Ask the server for the data, then draw the cards. */
 async function load() {
   try {
     const res = await fetch('/api/data');

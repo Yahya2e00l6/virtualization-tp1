@@ -119,7 +119,6 @@ function render(rows) {
   setStatus(`${rows.length} ${rows.length === 1 ? 'row' : 'rows'} · ${columns.length} columns`);
 }
 
-/* Ask the server for the data, then build the table. */
 async function load() {
   setStatus('Loading…');
   try {
