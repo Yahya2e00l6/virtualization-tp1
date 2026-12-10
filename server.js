@@ -42,22 +42,21 @@ function shape(payload) {
   return dataShape === 'itunes' ? shapeItunes(rows) : rows;
 }
 
-/* Local file by default; the internet if DATA_URL is set. */
 async function loadData() {
   if (dataUrl) {
-    const res = await fetch(dataUrl, { signal: AbortSignal.timeout(10_000) });
-    if (!res.ok) throw new Error(`upstream answered ${res.status}`);
-    return res.json();
+    const res = await fetch(dataUrl, { signal: AbortSignal.timeout(10_000) }); // HTTP request to the feed
+    if (!res.ok) throw new Error(`upstream answered ${res.status}`);            // 4xx/5xx
+    return res.json();                                                          // parse the response body
   }
-  const raw = await readFile(path.join(here, 'site', 'data.json'), 'utf8');
-  return JSON.parse(raw);
+  const raw = await readFile(path.join(here, 'site', 'data.json'), 'utf8');     // read the local file
+  return JSON.parse(raw);                                                       // parse the file
 }
 
 app.get('/api/data', async (req, res) => {
   try {
-    res.json(shape(await loadData()));
+    res.json(shape(await loadData()));               // load, reshape, send
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: err.message });    // send the error as JSON
   }
 });
 
