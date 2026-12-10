@@ -3,8 +3,12 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/* TP1 — serves the pages and one endpoint. Data comes from
+   site/data.json, or from DATA_URL when that variable is set. */
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const port = Number(process.env.PORT) || 3000;
+// Data source: local JSON file by default; a remote URL when DATA_URL is set.
 const dataUrl = process.env.DATA_URL || '';
 const dataShape = process.env.DATA_SHAPE || '';
 
@@ -42,7 +46,7 @@ function shape(payload) {
   return dataShape === 'itunes' ? shapeItunes(rows) : rows;
 }
 
-/* Local file by default; the internet if DATA_URL is set. */
+/* Read the local JSON file, or download DATA_URL when it is set. */
 async function loadData() {
   if (dataUrl) {
     const res = await fetch(dataUrl, { signal: AbortSignal.timeout(10_000) });
@@ -53,6 +57,7 @@ async function loadData() {
   return JSON.parse(raw);
 }
 
+/* GET /api/data — load the data, reshape it into rows, send JSON. */
 app.get('/api/data', async (req, res) => {
   try {
     res.json(shape(await loadData()));
