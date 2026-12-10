@@ -44,7 +44,7 @@ function shape(payload) {
 
 async function loadData() {
   if (dataUrl) {
-    const res = await fetch(dataUrl, { signal: AbortSignal.timeout(10_000) }); // HTTP request to the feed
+    // const res = await fetch(dataUrl, { signal: AbortSignal.timeout(10_000) });
     if (!res.ok) throw new Error(`upstream answered ${res.status}`);            // 4xx/5xx
     return res.json();                                                          // parse the response body
   }

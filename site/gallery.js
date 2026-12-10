@@ -124,7 +124,7 @@ function render(rows) {
 
 async function load() {
   try {
-    const res = await fetch('/api/data');                          // call the endpoint
+    // const res = await fetch('/api/data');
     if (!res.ok) throw new Error(`server answered ${res.status}`); // check the status
     render(toRows(await res.json()));                              // parse and render
   } catch (err) {
