@@ -42,23 +42,23 @@ function shape(payload) {
   return dataShape === 'itunes' ? shapeItunes(rows) : rows;
 }
 
-async function loadData() {
-  if (dataUrl) {
+//async function loadData() {
+//  if (dataUrl) {
     // const res = await fetch(dataUrl, { signal: AbortSignal.timeout(10_000) });
-    if (!res.ok) throw new Error(`upstream answered ${res.status}`);            // 4xx/5xx
-    return res.json();                                                          // parse the response body
-  }
-  const raw = await readFile(path.join(here, 'site', 'data.json'), 'utf8');     // read the local file
-  return JSON.parse(raw);                                                       // parse the file
-}
+//    if (!res.ok) throw new Error(`upstream answered ${res.status}`);         
+//    return res.json();                                                      
+//  }
+//  const raw = await readFile(path.join(here, 'site', 'data.json'), 'utf8');    
+//  return JSON.parse(raw);                                                      
+//}
 
-app.get('/api/data', async (req, res) => {
-  try {
-    res.json(shape(await loadData()));               // load, reshape, send
-  } catch (err) {
-    res.status(500).json({ error: err.message });    // send the error as JSON
-  }
-});
+//app.get('/api/data', async (req, res) => {
+ // try {
+ //   res.json(shape(await loadData()));            
+//  } catch (err) {
+//    res.status(500).json({ error: err.message });   
+//  }
+//});
 
 app.listen(port, () => {
   console.log(`http://localhost:${port}  (table: /table.html, gallery: /gallery.html)`);
